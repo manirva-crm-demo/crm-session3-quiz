@@ -355,6 +355,59 @@ li.beat.on::after{transform:scaleX(1);opacity:.55}
 [dir="rtl"] .p-num{direction:ltr}
 [dir="rtl"] .p-prov{direction:rtl;text-align:right}
 [dir="rtl"] .p10 .stop .lbl{left:auto;right:0}
+
+/* ---------- narrow screens: pages 3, 8 and 10 go back to normal flow so the whole page fits ---------- */
+@media (max-width:760px){
+  /* the empty drawing spacer would force 140px of dead height on a phone */
+  .dgwrap{display:none}
+  /* the deck's hairline drawings are pinned to desktop coordinates, so they would land over the text */
+  .dgimg .dgfull{display:none}
+  /* clear the language/play buttons in the top corner, which sit over the eyebrow in RTL */
+  .p-main{padding-top:clamp(24px,3.2vh,32px)}
+  /* page 3: four boxes on two axes, stacked under the text */
+  .p3 .dgfull{display:none}
+  .p3 .matrix-wrap{position:static;width:100%;height:auto;margin:1em 0 0}
+  .p3 .matrix{height:auto;gap:.4em .55em;grid-template-columns:auto minmax(0,1fr)}
+  .p3 .mxbox{height:auto;padding:0;min-width:0}
+  .p3 .mx{height:auto;gap:.4em;min-width:0}
+  .p3 .mx .cell{min-height:0;padding:.5em .3em;align-self:stretch;justify-content:center;min-width:0}
+  .p3 .mx .cell b{font-size:1.45em}
+  .p3 .mx .cell span{font-size:.66em;line-height:1.2}
+  .p3 .axis-top{position:static;width:100%;font-size:.56em;letter-spacing:.03em}
+  .p3 .axis-side{position:static;width:auto;height:auto;font-size:.56em;padding:2.2em 0 0;justify-items:end}
+  .p3 .mxbox .axis-x{display:block;position:absolute;top:0;left:0;right:0;height:1px;background:var(--hair)}
+  .p3 .mxbox .axis-y{display:block;position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--hair)}
+  .p3 .mxbox .axis-x::after,.p3 .mxbox .axis-y::after{display:none}
+  .k-split .has-dg{aspect-ratio:auto}
+  .k-split .has-dg .cell{border:1px solid var(--gold-line)!important;background:rgba(6,43,23,.9)!important}
+
+  /* page 8: the matrix as four stacked boxes */
+  .p8 .dgfull{display:none}
+  .p8 .grid4{position:static;width:100%;height:auto;margin:.7em 0 0;grid-template-columns:1fr;grid-template-rows:none;gap:0;
+    border:1px solid var(--hair);background:rgba(6,43,23,.3)}
+  .p8 .g4{padding:.55em .9em .6em}
+  .p8 .g4 h4{font-size:.85em;margin:0}
+  .p8 .g4 .mk{font-size:.6em;margin:.05em 0 .35em}
+  .p8 .g4 li{font-size:.66em;line-height:1.38;margin-bottom:.24em}
+
+  /* page 10: the four stops as a short vertical run */
+  .p10 .tl{position:static;width:auto;height:auto;margin:1.2em 0 0;padding:0 0 0 1.15em}
+  .p10 .tl::before{content:"";position:absolute;left:.24em;top:.55em;bottom:.75em;width:1px;height:auto;background:rgba(250,249,248,.4)}
+  .p10 .tl::after{display:none}
+  [dir="rtl"] .p10 .tl{padding:0 1.15em 0 0}
+  [dir="rtl"] .p10 .tl::before{left:auto;right:.24em}
+  .p10 .tl .stops{position:static;width:auto;height:auto;display:block}
+  .p10 .stop{position:relative;left:auto!important;right:auto!important;width:auto;padding:0 0 .6em}
+  .p10 .stop:last-child{padding-bottom:0}
+  .p10 .stop .tick{display:block;position:absolute;top:.42em;left:-1.14em;right:auto;width:.62em;height:.62em;border-radius:50%;background:var(--paper)}
+  [dir="rtl"] .p10 .stop .tick{left:auto;right:-1.14em}
+  .p10 .stop .dot{position:absolute;top:.36em;left:-1.18em;right:auto;background:var(--paper);box-shadow:0 0 0 .16em rgba(250,249,248,.18)}
+  [dir="rtl"] .p10 .stop .dot{left:auto;right:-1.18em}
+  .p10 .stop.last .dot{top:.3em}
+  .p10 .stop .lbl{position:static;white-space:normal;padding:0;font-size:.76em;line-height:1.4}
+  [dir="ltr"] .p10 .stop:last-child .lbl{text-align:left}
+  [dir="rtl"] .p10 .stop:last-child .lbl{text-align:right}
+}
 </style>
 </head>
 <body>
@@ -722,6 +775,7 @@ function buildPage(pg,idx){
   }
   if(pg.dg) main.appendChild(buildDG(pg.dg));
   if(pg._p10) p.classList.add("p10");
+  if(pg.dg&&pg.dg.i!=null) p.classList.add("dgimg");
   if(pg.dg){
     var D=pg.dg, di=document.createElement("img");
     di.alt=""; di.src=ASSETS.dg[state.lang][D.i];
