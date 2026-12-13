@@ -233,8 +233,8 @@ $('backq').onclick=()=>{document.body.classList.remove('vr')};
 function showRes(){const {rows,best}=table();const r=$('res');r.classList.add('show');const tops=rows.filter(x=>x.pts===best&&best>0).map(x=>x.k);
  $('celeb').textContent='النتائج';$('winname').innerHTML=tops.length?esc('🏆 '+tops.join(', ')):'';
  $('score').textContent=best+(best===1?' درجة':' درجات');
- $('msg').innerHTML=esc(tops.length?'الأول: '+tops.join(' و ')+' ('+best+(best===1?' درجة':' درجات')+')':'مفيش درجات لسه');
- let h='<table><tr><th>الموظف</th><th>النقاط</th><th>صح</th><th>اتجاوب</th></tr>';rows.forEach(x=>{const top=tops.includes(x.k);h+='<tr'+(top?' class="top"':'')+'><td>'+bi(x.k)+(top?'<span class="badge">الأول</span>':'')+'</td><td>'+D(x.pts)+'</td><td>'+D(x.c)+'</td><td>'+D(x.n)+'</td></tr>'});h+='</table>';$('tbl').innerHTML=h;
+ $('msg').innerHTML=esc(tops.length?'الأعلى: '+tops.join(' و ')+' ('+best+(best===1?' درجة':' درجات')+')':'مفيش درجات لسه');
+ let h='<table><tr><th>الموظف</th><th>النقاط</th><th>صح</th><th>اتجاوب</th></tr>';rows.forEach(x=>{const top=tops.includes(x.k);h+='<tr'+(top?' class="top"':'')+'><td>'+bi(x.k)+(top?'<span class="badge">الأعلى</span>':'')+'</td><td>'+D(x.pts)+'</td><td>'+D(x.c)+'</td><td>'+D(x.n)+'</td></tr>'});h+='</table>';$('tbl').innerHTML=h;
  LOG('result',rows.map(x=>x.k+'='+x.pts+'/'+x.c+'/'+x.n).join(','),'top='+tops.join('+'));document.body.classList.add('vr');window.scrollTo(0,0)}
 $('resbtn').onclick=showRes;
 /* ---------- finale ---------- */
@@ -272,7 +272,7 @@ function renderAnalysis(){let h='<h4>أداء الفريق حسب القسم</h4
  const hard=Object.values(qm).filter(x=>x.t>0&&x.o<x.t).sort((a,b)=>(a.o/a.t)-(b.o/b.t)).slice(0,3);
  if(hard.length){h+='<h4>أسئلة محتاجة مراجعة</h4>';hard.forEach(x=>{h+='<div class="an"><div class="aq">'+bi(x.q)+'</div><div>'+x.o+' صح من '+x.t+(x.t===1?' محاولة':' محاولات')+'</div></div>'})}
  const best={};answers.filter(a=>!a.w&&a.who).forEach(a=>{const e=best[a.who]=best[a.who]||{};e[a.part]=e[a.part]||[0,0];e[a.part][1]++;if(a.ok)e[a.part][0]++});
- const bl=Object.entries(best).map(([w,e])=>{const s=Object.entries(e).sort((x,y)=>y[1][0]/y[1][1]-x[1][0]/x[1][1])[0];return s?bi(w)+': أقوى حاجة عنده في '+bi(s[0]):''}).filter(Boolean);
+ const bl=Object.entries(best).map(([w,e])=>{const s=Object.entries(e).sort((x,y)=>y[1][0]/y[1][1]-x[1][0]/x[1][1])[0];return s?bi(w)+': أقوى نقطة في '+bi(s[0]):''}).filter(Boolean);
  if(bl.length){h+='<h4>نقاط القوة لكل موظف</h4>';bl.forEach(t=>h+='<div class="an">'+t+'</div>')}
  h+='<h4>تفاصيل الإجابات</h4>';
  answers.forEach((a,i)=>{h+='<div class="an"><div class="aq">'+D(i+1)+'. '+bi(a.q)+'</div>';
