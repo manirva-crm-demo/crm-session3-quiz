@@ -1,1 +1,1 @@
-Session 3 quiz static pages.
+Session 3 quiz static pages. 
